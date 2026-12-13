@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fem-thermal-tool model (format fem-thermal-tool/1)",
+  "description": "Structural schema only. Semantic checks (k > 0, degenerate triangles, singular models...) are done by the app's validator.",
+  "type": "object",
+  "required": ["dim", "nodes", "elements"],
+  "properties": {
+    "format": { "const": "fem-thermal-tool/1" },
+    "dim": { "enum": ["1D", "2D"] },
+    "name": { "type": "string" },
+    "units": { "enum": ["SI", "Btu-h-in-F", "Btu-h-ft-F", "Btu-s-ft-F"] },
+    "t": { "type": "number", "description": "2D default thickness" },
+    "Q": { "type": "number", "description": "2D default heat generation per unit volume" },
+    "materials": { "type": "array", "items": { "type": "object", "required": ["kxx"], "properties": { "name": { "type": "string" }, "kxx": { "type": "number" }, "kyy": { "type": "number" } } } },
+    "nodes": { "type": "array", "description": "1D: numbers (x). 2D: [x, y] pairs.", "items": { "oneOf": [{ "type": "number" }, { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }] } },
+    "elements": { "type": "array", "items": { "type": "object", "required": ["nodes"], "properties": {
+      "nodes": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 3 },
+      "k": { "type": "number" }, "A": { "type": "number" }, "P": { "type": "number" }, "h": { "type": "number" }, "Tinf": { "type": "number" }, "Q": { "type": "number" }, "qLat": { "type": "number" },
+      "mat": { "type": "integer", "minimum": 0 }, "t": { "type": "number" } } } },
+    "prescribed": { "type": "array", "items": { "type": "object", "required": ["node", "T"], "properties": { "node": { "type": "integer" }, "T": { "type": "number" } } } },
+    "pointHeat": { "type": "array", "items": { "type": "object", "required": ["node", "q"], "properties": { "node": { "type": "integer" }, "q": { "type": "number", "description": "positive = into the body" } } } },
+    "endConv": { "type": "array", "items": { "type": "object", "required": ["node"], "properties": { "node": { "type": "integer" }, "h": { "type": "number" }, "Tinf": { "type": "number" } } } },
+    "endFlux": { "type": "array", "items": { "type": "object", "required": ["node"], "properties": { "node": { "type": "integer" }, "q": { "type": "number", "description": "positive = into the body" } } } },
+    "edgeFlux": { "type": "array", "items": { "type": "object", "required": ["n1", "n2"], "properties": { "n1": { "type": "integer" }, "n2": { "type": "integer" }, "q": { "type": "number", "description": "positive = into the body" } } } },
+    "edgeConv": { "type": "array", "items": { "type": "object", "required": ["n1", "n2"], "properties": { "n1": { "type": "integer" }, "n2": { "type": "integer" }, "h": { "type": "number" }, "Tinf": { "type": "number" } } } },
+    "analytic": { "enum": ["none", "fin", "wallGen"] }
+  }
+}
