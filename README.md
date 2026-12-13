@@ -1,5 +1,7 @@
 # Thermal FEM Learning Tool (1D + 2D heat conduction)
 
+Available at: https://miaandreu.github.io/Assignment-4/
+
 An interactive, static web app that teaches the **manual finite element procedure for steady-state heat conduction** (Logan, *A First Course in the Finite Element Method*, Chapter 13): 2-node 1D elements with lateral and end convection, and 3-node triangles (CST) in 2D. Every number on screen is traceable back through the element matrices, assembly, boundary-condition reduction, solution and post-processing.
 
 - Built for Bonus Assignment #4 (FEM course). Runs entirely in the browser: **no backend and no AI/LLM calls at runtime**. Identical input gives identical output.
@@ -32,6 +34,3 @@ Node 20 or newer.
 
 `USER_GUIDE.md` (also in-app under Help) · `TESTING.md` · `DECISIONS.md` · `RUBRIC_MAP.md` · `AI_DISCLOSURE.md` · `BONUS4_SPEC.md` (the build spec).
 
-## Deploying to GitHub Pages
-
-The workflow in `.github/workflows/deploy.yml` builds and deploys on every push to `main`. One-time setup: in the GitHub repository go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. The Vite `base` is `./` (relative asset paths), so the site works at `https://<user>.github.io/<repo>/` without further configuration.
